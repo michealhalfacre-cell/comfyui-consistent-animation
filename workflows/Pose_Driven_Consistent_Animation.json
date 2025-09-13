@@ -1,0 +1,332 @@
+{
+  "last_node_id": 999,
+  "last_link_id": 9999,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        40,
+        60
+      ],
+      "widgets_values": [
+        "/workspace/ComfyUI/models/checkpoints/realisticVisionV51.safetensors",
+        "/workspace/ComfyUI/models/vae/vae-ft-mse-840000-ema-pruned.safetensors"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "CLIPTextEncode",
+      "pos": [
+        40,
+        220
+      ],
+      "widgets_values": [
+        "ultra-detailed, consistent character, clean cel shading, studio lighting, {CHAR_CORE}, {SHOT_PROMPT}"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "CLIPTextEncode",
+      "pos": [
+        40,
+        350
+      ],
+      "widgets_values": [
+        "low quality, blurry, multiple characters, extra limbs, deformed, text, watermark"
+      ]
+    },
+    {
+      "id": 10,
+      "type": "LoraLoader",
+      "pos": [
+        300,
+        60
+      ],
+      "widgets_values": [
+        "/workspace/ComfyUI/models/loras/your_character_lora.safetensors",
+        0.7
+      ]
+    },
+    {
+      "id": 20,
+      "type": "IPAdapterModelLoader",
+      "pos": [
+        300,
+        220
+      ],
+      "widgets_values": [
+        "/workspace/ComfyUI/models/ipadapter/ip-adapter-faceid-plus_sd15.safetensors"
+      ]
+    },
+    {
+      "id": 21,
+      "type": "LoadImage",
+      "pos": [
+        300,
+        350
+      ],
+      "widgets_values": [
+        "/workspace/data/char_ref/face_01.jpg"
+      ]
+    },
+    {
+      "id": 22,
+      "type": "IPAdapterApply",
+      "pos": [
+        540,
+        260
+      ],
+      "widgets_values": [
+        0.85,
+        "faceid"
+      ]
+    },
+    {
+      "id": 30,
+      "type": "LoadImage",
+      "pos": [
+        300,
+        520
+      ],
+      "widgets_values": [
+        "/workspace/data/poses/0001.png"
+      ]
+    },
+    {
+      "id": 31,
+      "type": "ControlNetLoader",
+      "pos": [
+        540,
+        520
+      ],
+      "widgets_values": [
+        "/workspace/ComfyUI/models/controlnet/control_v11p_sd15_openpose.pth"
+      ]
+    },
+    {
+      "id": 32,
+      "type": "ControlNetApply",
+      "pos": [
+        780,
+        520
+      ],
+      "widgets_values": [
+        0.75,
+        0,
+        1
+      ]
+    },
+    {
+      "id": 40,
+      "type": "ADE_LoadAnimateDiffModel",
+      "pos": [
+        540,
+        60
+      ],
+      "widgets_values": [
+        "/workspace/ComfyUI/models/animatediff/mm_sd_v15_v3.safetensors"
+      ]
+    },
+    {
+      "id": 41,
+      "type": "ADE_AnimateDiffSampler",
+      "pos": [
+        780,
+        60
+      ],
+      "widgets_values": [
+        72,
+        24,
+        512,
+        768,
+        30,
+        6.0,
+        "euler",
+        0.65,
+        123456789
+      ]
+    },
+    {
+      "id": 50,
+      "type": "KSampler",
+      "pos": [
+        1020,
+        60
+      ],
+      "widgets_values": [
+        30,
+        6.0,
+        0.65,
+        "euler",
+        123456789,
+        false
+      ]
+    },
+    {
+      "id": 51,
+      "type": "VAEDecode",
+      "pos": [
+        1260,
+        60
+      ],
+      "widgets_values": []
+    },
+    {
+      "id": 52,
+      "type": "ImageScale",
+      "pos": [
+        1500,
+        60
+      ],
+      "widgets_values": [
+        768,
+        768,
+        "lanczos"
+      ]
+    },
+    {
+      "id": 60,
+      "type": "VHS_VideoCombine",
+      "pos": [
+        1740,
+        60
+      ],
+      "widgets_values": [
+        24,
+        1,
+        1,
+        "mp4",
+        "/workspace/output/pose_driven_consistent.mp4",
+        "libx264",
+        "medium",
+        "yuv420p"
+      ]
+    },
+    {
+      "id": 90,
+      "type": "Note",
+      "pos": [
+        40,
+        10
+      ],
+      "widgets_values": [
+        "Edit these fields in the CLIPTextEncode nodes:\n{CHAR_CORE} = 'Mac the Don, navy hoodie, black tactical vest, oval blue mask with 32 insignia, short dreads'\n{SHOT_PROMPT} = 'performing rap, hand gestures, subtle camera dolly right, neon city bokeh'"
+      ]
+    }
+  ],
+  "links": [
+    [
+      100,
+      1,
+      0,
+      10,
+      0
+    ],
+    [
+      101,
+      10,
+      0,
+      40,
+      0
+    ],
+    [
+      102,
+      1,
+      1,
+      50,
+      4
+    ],
+    [
+      103,
+      2,
+      0,
+      50,
+      1
+    ],
+    [
+      104,
+      3,
+      0,
+      50,
+      2
+    ],
+    [
+      110,
+      20,
+      0,
+      22,
+      0
+    ],
+    [
+      111,
+      21,
+      0,
+      22,
+      1
+    ],
+    [
+      112,
+      22,
+      0,
+      50,
+      3
+    ],
+    [
+      120,
+      31,
+      0,
+      32,
+      1
+    ],
+    [
+      121,
+      30,
+      0,
+      32,
+      0
+    ],
+    [
+      122,
+      32,
+      0,
+      50,
+      5
+    ],
+    [
+      130,
+      40,
+      0,
+      41,
+      0
+    ],
+    [
+      131,
+      41,
+      0,
+      50,
+      0
+    ],
+    [
+      140,
+      50,
+      0,
+      51,
+      0
+    ],
+    [
+      141,
+      51,
+      0,
+      52,
+      0
+    ],
+    [
+      142,
+      52,
+      0,
+      60,
+      0
+    ]
+  ]
+}

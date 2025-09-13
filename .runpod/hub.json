@@ -1,0 +1,120 @@
+{
+  "title": "ComfyUI | Consistent Character Animation (AnimateDiff + FaceID)",
+  "description": "Create identity-stable animated videos in ComfyUI using AnimateDiff-Evolved + IP-Adapter FaceID + ControlNet OpenPose. Includes auto-install scripts and example workflows.",
+  "type": "container",
+  "category": "video",
+  "iconUrl": "https://raw.githubusercontent.com/comfyanonymous/ComfyUI/master/comfyui_logo.png",
+  "ports": [
+    {
+      "key": "HTTP",
+      "port": 8188,
+      "protocol": "TCP"
+    }
+  ],
+  "config": {
+    "runsOn": "GPU",
+    "containerDiskInGb": 40,
+    "memoryInGb": 16,
+    "gpuCount": 1,
+    "gpuType": "NVIDIA",
+    "env": [
+      {
+        "key": "HF_TOKEN",
+        "input": {
+          "name": "HuggingFace Token (optional)",
+          "type": "string",
+          "description": "Use for gated model downloads."
+        }
+      },
+      {
+        "key": "BASE_CHECKPOINT",
+        "input": {
+          "name": "SD1.5 Checkpoint URL",
+          "type": "string",
+          "description": "Direct .safetensors URL (e.g., RealisticVision/RevAnimated).",
+          "default": ""
+        }
+      },
+      {
+        "key": "VAE_URL",
+        "input": {
+          "name": "VAE URL (optional)",
+          "type": "string",
+          "description": "vae-ft-mse-840000-ema-pruned.safetensors",
+          "default": ""
+        }
+      },
+      {
+        "key": "ANIMATEDIFF_MM_URL",
+        "input": {
+          "name": "AnimateDiff Motion Model URL",
+          "type": "string",
+          "description": "mm_sd_v15_v3.safetensors (or v2).",
+          "default": ""
+        }
+      },
+      {
+        "key": "IPADAPTER_FACEID_URL",
+        "input": {
+          "name": "IP-Adapter FaceID URL",
+          "type": "string",
+          "description": "ip-adapter-faceid-plus_sd15.safetensors",
+          "default": ""
+        }
+      },
+      {
+        "key": "CONTROLNET_OPENPOSE_URL",
+        "input": {
+          "name": "ControlNet OpenPose URL",
+          "type": "string",
+          "description": "control_v11p_sd15_openpose.pth",
+          "default": ""
+        }
+      },
+      {
+        "key": "CHAR_LORA_URL",
+        "input": {
+          "name": "Character LoRA URL (optional)",
+          "type": "string",
+          "description": "Your LoRA .safetensors for tighter identity lock.",
+          "default": ""
+        }
+      }
+    ],
+    "presets": [
+      {
+        "name": "L40S (cost\u2011efficient)",
+        "defaults": {
+          "BASE_CHECKPOINT": "",
+          "VAE_URL": "",
+          "ANIMATEDIFF_MM_URL": "",
+          "IPADAPTER_FACEID_URL": "",
+          "CONTROLNET_OPENPOSE_URL": "",
+          "CHAR_LORA_URL": ""
+        }
+      },
+      {
+        "name": "RTX 4090 (fast dev)",
+        "defaults": {
+          "BASE_CHECKPOINT": "",
+          "VAE_URL": "",
+          "ANIMATEDIFF_MM_URL": "",
+          "IPADAPTER_FACEID_URL": "",
+          "CONTROLNET_OPENPOSE_URL": "",
+          "CHAR_LORA_URL": ""
+        }
+      },
+      {
+        "name": "A100/H100 (heavy batches)",
+        "defaults": {
+          "BASE_CHECKPOINT": "",
+          "VAE_URL": "",
+          "ANIMATEDIFF_MM_URL": "",
+          "IPADAPTER_FACEID_URL": "",
+          "CONTROLNET_OPENPOSE_URL": "",
+          "CHAR_LORA_URL": ""
+        }
+      }
+    ]
+  }
+}
